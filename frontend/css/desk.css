@@ -1,0 +1,644 @@
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 1px 0 3px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.seal {
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #cf463f, #9a2621);
+  box-shadow: 0 4px 15px var(--seal-glow), inset 0 1px 0 rgba(255, 240, 224, 0.22);
+  display: grid;
+  place-items: center;
+  font-family: "Kaiti", "STKaiti", "Songti SC", "SimSun", serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff6ea;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: "Songti SC", "STSong", "Microsoft YaHei UI", serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--text);
+}
+
+.brand-en {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 1px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.audio-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--gold);
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.audio-pill:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.audio-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px rgba(107, 163, 134, 0.7);
+}
+
+.audio-pill.hires {
+  border-color: rgba(107, 163, 134, 0.34);
+}
+
+.audio-pill.warn {
+  border-color: rgba(217, 155, 67, 0.45);
+  background: rgba(217, 155, 67, 0.08);
+  color: #e8b566;
+}
+
+.audio-pill.warn .dot {
+  background: var(--warn);
+  box-shadow: 0 0 8px rgba(217, 155, 67, 0.75);
+}
+
+.icon-btn {
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dim);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.icon-btn-gold {
+  color: var(--gold);
+}
+
+/* 苹果圆钮形态 + 水墨宣纸/朱砂配色（无竖线分隔） */
+.win-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+}
+
+.win-orb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.win-orb svg {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.win-controls:hover .win-orb svg,
+.win-orb:focus-visible svg {
+  opacity: 1;
+}
+
+.win-orb:active {
+  transform: scale(0.9);
+}
+
+.win-orb-min {
+  background: rgba(216, 206, 188, 0.26);
+  color: #1a1814;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 236, 0.18);
+}
+
+.win-orb-min:hover {
+  background: #cbb082;
+  box-shadow: 0 0 10px rgba(203, 176, 128, 0.45);
+}
+
+.win-orb-close {
+  background: rgba(196, 61, 55, 0.44);
+  color: #fff6ea;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 218, 0.18);
+}
+
+.win-orb-close:hover {
+  background: #c8423a;
+  box-shadow: 0 0 10px rgba(200, 66, 58, 0.55);
+}
+
+/* 书案左右双栏主体 */
+.desk-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+}
+
+/* 左栏：沉浸式音频台 */
+.desk-left {
+  width: 332px;
+  flex-shrink: 0;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 6;
+  transition: border-color 0.3s ease;
+}
+
+.desk-left.is-recording {
+  border-color: rgba(196, 61, 55, 0.3);
+}
+
+.left-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.status-pill.idle {
+  background: rgba(216, 198, 165, 0.08);
+  color: var(--text-dim);
+}
+
+.status-pill.playing {
+  background: rgba(107, 163, 134, 0.16);
+  color: #84c1a1;
+}
+
+.status-pill.recording {
+  background: rgba(196, 61, 55, 0.22);
+  color: #f08a84;
+}
+
+.source-text {
+  font-size: 11px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.left-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* 宣纸装裱封套 + 呼吸光晕 */
+.cover-frame {
+  padding: 5px;
+  border-radius: 17px;
+  background: linear-gradient(145deg, rgba(216, 198, 165, 0.16), rgba(216, 198, 165, 0.03));
+  border: 1px solid rgba(216, 198, 165, 0.18);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.desk-left.is-playing .cover-frame {
+  border-color: rgba(212, 180, 131, 0.34);
+  animation: xuanBreathe 4.2s ease-in-out infinite;
+}
+
+.desk-left.is-recording .cover-frame {
+  border-color: rgba(196, 61, 55, 0.46);
+  animation: sealBreathe 2.6s ease-in-out infinite;
+}
+
+@keyframes xuanBreathe {
+  0%, 100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 0 0 rgba(212, 180, 131, 0); }
+  50% { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), 0 0 22px 2px rgba(212, 180, 131, 0.17); }
+}
+
+@keyframes sealBreathe {
+  0%, 100% { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 0 0 rgba(196, 61, 55, 0); }
+  50% { box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), 0 0 24px 3px rgba(196, 61, 55, 0.28); }
+}
+
+.cover-wrap {
+  position: relative;
+  width: 174px;
+  height: 174px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #212227, #141518);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-placeholder {
+  color: var(--text-dim);
+  opacity: 0.62;
+}
+
+.cover-badge {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(12, 13, 16, 0.78);
+  border: 1px solid rgba(212, 180, 131, 0.26);
+  font-size: 10px;
+  color: var(--gold);
+  backdrop-filter: blur(6px);
+}
+
+/* 「已誊」朱砂落款印：直接盖在专辑封面右上角 */
+.done-seal-stamp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+  border: 2px solid rgba(214, 72, 65, 0.94);
+  background: rgba(24, 10, 10, 0.62);
+  color: #ff6e66;
+  font-family: "Kaiti", "STKaiti", "Songti SC", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transform: rotate(-8deg) scale(1.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(214, 72, 65, 0.42);
+}
+
+.done-seal-stamp.stamp-active {
+  animation: inkSealStamp 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes inkSealStamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-14deg) scale(1.85);
+  }
+  14% {
+    opacity: 0.98;
+    transform: rotate(-6deg) scale(0.95);
+  }
+  22% {
+    opacity: 0.96;
+    transform: rotate(-8deg) scale(1.0);
+  }
+  74% {
+    opacity: 0.9;
+    transform: rotate(-8deg) scale(1.0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.04);
+  }
+}
+
+.track-caption {
+  text-align: center;
+  width: 100%;
+  margin-top: 13px;
+}
+
+.track-title {
+  font-family: "Songti SC", "STSong", "Microsoft YaHei UI", serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-meta {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+}
+
+.progress-block {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.progress-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(235, 229, 218, 0.09);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #b89563, #e4c99b);
+  transition: width 0.25s linear;
+}
+
+.progress-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+.meter-block {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.meter-phase {
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meter-stats {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.ink-wave-wrap {
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(12, 13, 16, 0.62);
+  border: 1px solid rgba(216, 198, 165, 0.09);
+  overflow: hidden;
+}
+
+.ink-wave-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 左栏底部主按钮 + 紧凑双下拉 */
+.left-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.primary-btn {
+  width: 100%;
+  height: 39px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #cf463f, #9e2a24);
+  color: #fff6ea;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 5px 18px var(--seal-glow);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.08);
+}
+
+.primary-btn:active {
+  transform: scale(0.985);
+}
+
+.primary-btn.recording {
+  background: linear-gradient(135deg, #35373e, #24262c);
+  box-shadow: none;
+  border: 1px solid var(--border-strong);
+}
+
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff6ea;
+}
+
+.primary-btn.recording .rec-dot {
+  background: #ef6a63;
+  animation: pulse 1.1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.left-selectors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Custom Dark Ink-Wash Dropdown */
+.ink-dropdown {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.ink-dropdown-sm {
+  width: 132px;
+  flex-shrink: 0;
+}
+
+.dd-trigger {
+  width: 100%;
+  height: 31px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.dd-trigger:hover {
+  border-color: var(--border-strong);
+  background: rgba(38, 41, 49, 0.95);
+}
+
+.ink-dropdown.open .dd-trigger {
+  border-color: rgba(212, 180, 131, 0.52);
+}
+
+.ink-dropdown.disabled .dd-trigger {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.dd-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dd-arrow {
+  color: var(--text-dim);
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.ink-dropdown.open .dd-arrow {
+  transform: rotate(180deg);
+  color: var(--gold);
+}
+
+.dd-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(22, 23, 28, 0.98);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(14px);
+  z-index: 50;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* 位于左栏底部的下拉菜单向上展开，避免窗口边缘裁切 */
+.dd-up .dd-menu {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
+
+.dd-option {
+  padding: 7px 9px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.dd-option:hover {
+  background: rgba(212, 180, 131, 0.1);
+}
+
+.dd-option.selected {
+  color: var(--gold);
+  background: rgba(212, 180, 131, 0.14);
+  font-weight: 500;
+}
+
+.dd-option.selected::after {
+  content: "✓";
+  font-size: 11px;
+  color: var(--gold);
+}
+

@@ -1,0 +1,19 @@
+# Build artifacts & caches
+/target/
+/dist/
+/gen/
+*.pdb
+*.log
+
+# Local test recordings & temp files
+/output/
+*.wav
+*.flac
+*.lrc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

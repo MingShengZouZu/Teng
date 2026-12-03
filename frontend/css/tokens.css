@@ -1,0 +1,66 @@
+:root {
+  --bg: #0e0f11;
+  --surface: rgba(23, 24, 28, 0.88);
+  --surface-2: rgba(31, 33, 39, 0.92);
+  --border: rgba(216, 198, 165, 0.11);
+  --border-strong: rgba(216, 198, 165, 0.24);
+  --text: #ebe5da;
+  --text-dim: #928b7f;
+  --seal: #c43d37;
+  --seal-glow: rgba(196, 61, 55, 0.36);
+  --gold: #d4b483;
+  --gold-soft: rgba(212, 180, 131, 0.14);
+  --ok: #6ba386;
+  --warn: #d99b43;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* 松烟水墨背景晕染 */
+.ink-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 68% 48% at 14% 6%, rgba(212, 180, 131, 0.068) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 55% at 88% 92%, rgba(196, 61, 55, 0.058) 0%, transparent 64%),
+    radial-gradient(ellipse 90% 70% at 50% 45%, rgba(110, 122, 118, 0.045) 0%, transparent 72%),
+    linear-gradient(180deg, #111215 0%, #0d0e10 100%);
+}
+
+.mono {
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 13px 18px 16px;
+  gap: 12px;
+}
+
